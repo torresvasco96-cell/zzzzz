@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión Financiera e Inventario - Microemprendimientos Cali</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f9;
+        }
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        section {
+            padding: 20px;
+            margin: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #1e3a8a;
+        }
+        input, button, select, textarea {
+            padding: 8px;
+            margin: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: auto;
+        }
+        button {
+            background-color: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #e0e7ff;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #1e3a8a;
+            color: white;
+        }
+        #respuestaIA {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Aplicación de Gestión Financiera e Inventario</h1>
+    <p>Microemprendimientos de Cali</p>
+    <button onclick="anunciarImpacto()">🔊 Escuchar Análisis del Impacto</button>
+</header>
+
+<section>
+    <h2>Registro de Ingresos y Gastos</h2>
+    <input type="text" id="descripcionFinanza" placeholder="Descripción">
+    <input type="number" id="montoFinanza" placeholder="Monto">
+    <select id="tipoFinanza">
+        <option value="Ingreso">Ingreso</option>
+        <option value="Gasto">Gasto</option>
+    </select>
+    <button onclick="agregarFinanza()">Agregar</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Descripción</th>
+                <th>Monto</th>
+                <th>Tipo</th>
+            </tr>
+        </thead>
+        <tbody id="tablaFinanzas"></tbody>
+    </table>
+</section>
+
+<section>
+    <h2>Gestión de Inventario</h2>
+    <input type="text" id="nombreProducto" placeholder="Producto">
+    <input type="number" id="cantidadProducto" placeholder="Cantidad">
+    <button onclick="agregarProducto()">Agregar Producto</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+        <tbody id="tablaInventario"></tbody>
+    </table>
+</section>
+
+<section>
+    <h2>Asistente IA Financiero (Integración API)</h2>
+    <p>Consulta recomendaciones para prevenir quiebre empresarial.</p>
+    <textarea id="preguntaIA" rows="3" cols="50" placeholder="Ejemplo: ¿Cómo mejorar el flujo de caja?"></textarea>
+    <br>
+    <button onclick="consultarIA()">Consultar IA</button>
+    <div id="respuestaIA"></div>
+</section>
+
+<section>
+    <h2>Gestión de Riesgos</h2>
+    <ul>
+        <li>Control de flujo de caja.</li>
+        <li>Monitoreo de inventario para evitar pérdidas.</li>
+        <li>Prevención de sobreendeudamiento.</li>
+        <li>Planificación financiera estratégica.</li>
+    </ul>
+</section>
+
+<footer>
+    Proyecto Académico - Análisis del Impacto del Software en la Prevención de Quiebre Empresarial
+</footer>
+
+<script>
+    function anunciarImpacto() {
+        const texto = "Análisis del impacto de la implementación de software para la gestión financiera, inventarios y riesgos en la prevención de quiebre empresarial en microemprendimientos de Cali.";
+        const voz = new SpeechSynthesisUtterance(texto);
+        voz.lang = "es-ES";
+        speechSynthesis.speak(voz);
+    }
+
+    function agregarFinanza() {
+        const descripcion = document.getElementById("descripcionFinanza").value;
+        const monto = document.getElementById("montoFinanza").value;
+        const tipo = document.getElementById("tipoFinanza").value;
+
+        if (descripcion && monto) {
+            const tabla = document.getElementById("tablaFinanzas");
+            const fila = tabla.insertRow();
+            fila.insertCell(0).innerText = descripcion;
+            fila.insertCell(1).innerText = "$" + monto;
+            fila.insertCell(2).innerText = tipo;
+        }
+    }
+
+    function agregarProducto() {
+        const nombre = document.getElementById("nombreProducto").value;
+        const cantidad = document.getElementById("cantidadProducto").value;
+
+        if (nombre && cantidad) {
+            const tabla = document.getElementById("tablaInventario");
+            const fila = tabla.insertRow();
+            fila.insertCell(0).innerText = nombre;
+            fila.insertCell(1).innerText = cantidad;
+        }
+    }
+
+    async function consultarIA() {
+        const pregunta = document.getElementById("preguntaIA").value;
+        const respuestaDiv = document.getElementById("respuestaIA");
+        respuestaDiv.innerText = "Consultando IA...";
+
+        try {
+            const response = await fetch("https://api.openai.com/v1/responses", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer TU_API_KEY_AQUI"
+                },
+                body: JSON.stringify({
+                    model: "gpt-4.1-mini",
+                    input: "Actúa como asesor financiero para microemprendimientos en Cali y responde: " + pregunta
+                })
+            });
+
+            const data = await response.json();
+            respuestaDiv.innerText = data.output[0].content[0].text;
+        } catch (error) {
+            respuestaDiv.innerText = "Error al conectar con la API.";
+            console.error(error);
+        }
+    }
+</script>
+
+</body>
+</html>
